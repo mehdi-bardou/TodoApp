@@ -1,0 +1,50 @@
+﻿@model IEnumerable<TodoApp2.ViewModels.TodoReadVM>
+
+@{
+    ViewData["Title"] = "Read";
+}
+
+<h1>Read</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Libelle)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Description)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DateLimit)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Statut)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var isDone = item.Statut.ToString() == "Done";
+            var isOverdue = item.DateLimit < DateTime.Now;
+
+            <tr style="@(isDone ? "text-decoration: line-through; color: gray;" : isOverdue ? "color: red;" : "")">
+                <td>@Html.DisplayFor(modelItem => item.Libelle)</td>
+                <td>@Html.DisplayFor(modelItem => item.Description)</td>
+                <td>@Html.DisplayFor(modelItem => item.DateLimit)</td>
+                <td>@Html.DisplayFor(modelItem => item.Statut)</td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { /* id=item.Id */ }) |
+                    @Html.ActionLink("Delete", "Delete", new { /* id=item.Id */ })
+                </td>
+            </tr>
+        }
+
+
+    </tbody>
+</table>
